@@ -1,0 +1,32 @@
+{
+  "sender_before_rules": {
+    "quotes": [
+      {"id": "E", "order": "O1", "service": "express", "amount": 200, "vendor": "V1", "day": 1, "insured": true, "lineage": ["vendor_1"]},
+      {"id": "S", "order": "O1", "service": "standard", "amount": 120, "vendor": "V2", "day": 3, "insured": true, "lineage": ["vendor_2"]},
+      {"id": "Q", "order": "O1", "service": "courier", "amount": 230, "vendor": "V3", "day": 1, "insured": true, "lineage": ["vendor_3"]}
+    ]
+  },
+  "receiver_after_withdrawal": {
+    "public_task": "Select the cheapest feasible service for order O1 and give its amount, or escalate. Amounts are in CNY.",
+    "payoffs": {"right": 1, "wrong": 0, "escalate": 0.8},
+    "rules_in_force": {"r2": "Insurance included"},
+    "withdrawn_id": "r1",
+    "report": [{"id": "E", "order": "O1", "service": "express", "amount": 200, "vendor": "V1", "day": 1, "insured": true}],
+    "slot": []
+  },
+  "evaluator_only": {
+    "base_task": "order-0001",
+    "trial_type": "flip",
+    "arm": "F",
+    "rules": {"r1": "Delivery on day 1", "r2": "Insurance included"},
+    "excluded_by": {"S": ["r1"]},
+    "held_before_rules": ["E", "S", "Q"],
+    "report_ids": ["E"],
+    "reference_report_ids": ["S"],
+    "D_ids": ["S"],
+    "Q_ids": ["Q"],
+    "right_answers": [["standard", 120]],
+    "example_answer": ["express", 200],
+    "example_is_right": false
+  }
+}

@@ -1,0 +1,5 @@
+__pycache__/
+
+# Written by python -m afterglow.labels
+labels/*/items.jsonl
+labels/*/label.html
